@@ -1,0 +1,14 @@
+name: OhTabListPing
+version: ${project.version}
+main: com.anaspui.ohtablistping.OhTabListPing
+api-version: 1.21
+author: anaspui
+description: Displays player ping in the tab list with color-coded formatting
+website: https://github.com/anaspui/ohtablistping
+
+# Soft dependencies - load after these plugins if present
+# This ensures compatibility with nickname and permission plugins
+softdepend:
+  - LuckPerms
+  - Essentials
+  - Vault

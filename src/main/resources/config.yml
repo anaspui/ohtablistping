@@ -1,0 +1,70 @@
+# OhTabListPing Configuration File
+# https://github.com/anaspui/ohtablistping
+
+# ========================================
+# UPDATE SETTINGS
+# ========================================
+
+# Update interval in ticks (20 ticks = 1 second)
+# Recommended: 40 (2 seconds) for balance between accuracy and performance
+# Lower values = more frequent updates but higher CPU usage
+update-interval: 40
+
+# Minimum ping change (in ms) required to trigger a display update
+# This prevents unnecessary updates for minor ping fluctuations
+# Set to 0 to always update regardless of change
+update-threshold: 5
+
+# ========================================
+# DISPLAY FORMAT
+# ========================================
+
+# Display format for ping in tab list
+# Available placeholders:
+#   {player} - Player's username
+#   {ping} - Current ping value
+#   {color} - Automatically determined color based on thresholds
+# 
+# Note: Due to tab list limitations, keep format concise
+ping-format: "{player} §7[{color}{ping}ms§7]"
+
+# ========================================
+# COLOR CODING
+# ========================================
+
+# Enable automatic color coding based on ping quality
+color-coding:
+  enabled: true
+  
+  # Color codes for different ping ranges
+  # Minecraft color codes:
+  #   §a = Green, §e = Yellow, §6 = Gold, §c = Red
+  colors:
+    excellent: "§a"  # Green
+    good: "§e"       # Yellow
+    acceptable: "§6" # Gold
+    poor: "§c"       # Red
+  
+  # Ping thresholds (in milliseconds)
+  # Ping values are categorized as:
+  #   0-50ms      = Excellent (Green)
+  #   51-100ms    = Good (Yellow)
+  #   101-150ms   = Acceptable (Gold)
+  #   151+ms      = Poor (Red)
+  thresholds:
+    excellent: 50
+    good: 100
+    acceptable: 150
+    # Poor is anything above acceptable
+
+# ========================================
+# PERFORMANCE SETTINGS
+# ========================================
+
+# Run updates asynchronously (recommended: true)
+# Async updates prevent server lag but may have slight delay
+async-updates: true
+
+# Enable debug logging
+# Shows detailed information in console (useful for troubleshooting)
+debug: false
