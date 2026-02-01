@@ -10,6 +10,7 @@ A high-performance Minecraft server plugin that displays each player's ping (lat
 
 **Real-time Ping Display** - Shows ping values next to player names in the tab list  
 **Color-Coded Indicators** - Visual feedback for connection quality  
+**In-Game Commands** - View and modify configuration without editing files  
 **High Performance** - Async updates with intelligent caching  
 **Fully Configurable** - Customize format, colors, thresholds, and update intervals  
 **Plugin Compatibility** - Works alongside nickname and permission plugins  
@@ -23,11 +24,69 @@ A high-performance Minecraft server plugin that displays each player's ping (lat
 
 ## Installation
 
-1. **Download** the latest release (`OhTabListPing-1.0.0.jar`) from [Releases](https://github.com/anaspui/ohtablistping/releases)
+1. **Download** the latest release (`OhTabListPing-x.x.xx.jar`) from [Releases](https://github.com/anaspui/ohtablistping/releases)
 2. **Place** the JAR file in your server's `plugins/` folder
 3. **Restart** your server or load the plugin with a plugin manager
 4. **Configure** (optional) - Edit `plugins/OhTabListPing/config.yml` to customize settings
-5. **Reload** the plugin if you changed the config: `/reload confirm`
+5. **Reload** the plugin if you changed the config: `/otlp reload`
+
+## Commands
+
+Manage the plugin configuration in-game with intuitive commands:
+
+### Main Command
+```
+/ohtablistping [subcommand] [args...]
+Aliases: /otlp, /ping-config
+```
+
+### Subcommands
+
+#### View Help
+```
+/otlp help
+```
+Displays all available commands and usage examples.
+
+#### List All Config Values
+```
+/otlp list
+```
+Shows all current configuration values in a formatted display.
+
+#### Get Specific Value
+```
+/otlp get <key>
+
+Examples:
+  /otlp get update-interval
+  /otlp get debug
+  /otlp get color-coding.thresholds.excellent
+```
+
+#### Set Configuration Value
+```
+/otlp set <key> <value>
+
+Examples:
+  /otlp set update-interval 60
+  /otlp set debug true
+  /otlp set ping-format "{player} [{color}{ping}ms]"
+  /otlp set color-coding.colors.excellent §a
+```
+
+#### Reload Configuration
+```
+/otlp reload
+```
+Reloads config.yml from disk and restarts the update task with new settings.
+
+### Permissions
+
+- `ohtablistping.admin` - Full admin access (default: op)
+- `ohtablistping.reload` - Reload configuration only
+- `ohtablistping.view` - View config values only
+- `ohtablistping.set` - Modify config values only
 
 ## Configuration
 
@@ -106,9 +165,9 @@ Vault (permission integration)
 Most tab-modifying plugins (soft dependencies)
 
 ### Server Software:
-Spigot 1.21.11  
-Paper 1.21.11  
-Purpur 1.21.11  
+Spigot 1.21.1
+Paper 1.21.1 
+Purpur 1.21.1
 Other Spigot-based forks
 
 ## Troubleshooting
@@ -162,7 +221,8 @@ ohtablistping/
 │   ├── OhTabListPing.java         # Main plugin class
 │   ├── ConfigManager.java         # Configuration handler
 │   ├── TabListUpdater.java        # Ping update logic
-│   └── PlayerEventListener.java   # Event handlers
+│   ├── PlayerEventListener.java   # Event handlers
+│   └── ConfigCommand.java         # Command executor
 ├── src/main/resources/
 │   ├── plugin.yml                 # Plugin descriptor
 │   └── config.yml                 # Default configuration

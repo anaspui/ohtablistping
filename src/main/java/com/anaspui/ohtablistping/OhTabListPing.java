@@ -25,6 +25,7 @@ public class OhTabListPing extends JavaPlugin {
     private ConfigManager configManager;
     private TabListUpdater tabListUpdater;
     private PlayerEventListener eventListener;
+    private ConfigCommand configCommand;
     
     // Plugin instance for static access
     private static OhTabListPing instance;
@@ -58,6 +59,12 @@ public class OhTabListPing extends JavaPlugin {
             eventListener = new PlayerEventListener(this, tabListUpdater, configManager);
             Bukkit.getPluginManager().registerEvents(eventListener, this);
             getLogger().info("✓ Event listeners registered");
+            
+            // Register command executor
+            configCommand = new ConfigCommand(this, configManager);
+            getCommand("ohtablistping").setExecutor(configCommand);
+            getCommand("ohtablistping").setTabCompleter(configCommand);
+            getLogger().info("✓ Commands registered");
             
             // Start the scheduled ping update task
             tabListUpdater.startUpdateTask();
@@ -161,5 +168,28 @@ public class OhTabListPing extends JavaPlugin {
      */
     public PlayerEventListener getEventListener() {
         return eventListener;
+    }
+    
+    /**
+     * Reload the plugin - stops update task, reloads config, and restarts task
+     * Used by the reload command to apply new settings
+     */
+    public void reloadPlugin() {
+        getLogger().info("Reloading plugin...");
+        
+        // Stop the current update task
+        if (tabListUpdater != null) {
+            tabListUpdater.stopUpdateTask();
+        }
+        
+        // Reload configuration (already done by ConfigManager.reload())
+        // Just need to restart the task with new settings
+        
+        // Restart the update task with new interval/async settings
+        if (tabListUpdater != null) {
+            tabListUpdater.startUpdateTask();
+        }
+        
+        getLogger().info("Plugin reloaded successfully!");
     }
 }

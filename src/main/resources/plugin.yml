@@ -12,3 +12,36 @@ softdepend:
   - LuckPerms
   - Essentials
   - Vault
+
+# Commands
+commands:
+  ohtablistping:
+    description: Manage OhTabListPing configuration
+    usage: |
+      /<command> help - Show available commands
+      /<command> reload - Reload configuration
+      /<command> list - List all config values
+      /<command> get <key> - Get a config value
+      /<command> set <key> <value> - Set a config value
+    aliases: [otlp, ping-config]
+    permission: ohtablistping.admin
+    permission-message: §cYou don't have permission to use this command!
+
+# Permissions
+permissions:
+  ohtablistping.admin:
+    description: Full admin access to all commands
+    default: op
+    children:
+      ohtablistping.reload: true
+      ohtablistping.view: true
+      ohtablistping.set: true
+  ohtablistping.reload:
+    description: Permission to reload the plugin configuration
+    default: op
+  ohtablistping.view:
+    description: Permission to view configuration values
+    default: op
+  ohtablistping.set:
+    description: Permission to modify configuration values
+    default: op
